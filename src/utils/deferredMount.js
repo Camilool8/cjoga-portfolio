@@ -14,7 +14,7 @@ const DEFERRED_IDS = ["projects", "certifications", "terminal-promo"];
 const INTENT = ["scroll", "keydown", "hashchange"];
 
 let heights = null;
-let flushed = false;
+let hurried = false;
 let scheduled = false;
 const queue = [];
 
@@ -23,21 +23,42 @@ const idle = (fn) =>
     ? window.requestIdleCallback(fn, { timeout: 1000 })
     : window.setTimeout(fn, 200);
 
-function pump() {
-  scheduled = false;
-  const next = queue.shift();
-  if (next) startTransition(next);
-  if (queue.length) {
-    scheduled = true;
-    idle(pump);
-  }
+// Two frames: the section just mounted has been laid out and painted.
+const nextFrame = (fn) => requestAnimationFrame(() => requestAnimationFrame(fn));
+
+// How far a placeholder is from the viewport, in pixels (0 = on screen).
+function distance({ id }) {
+  const box = document.getElementById(id)?.getBoundingClientRect();
+  if (!box) return Infinity;
+  return Math.max(0, box.top - window.innerHeight, -box.bottom);
 }
 
-// Any sign the visitor is heading down the page mounts everything now.
-function flush() {
-  flushed = true;
-  INTENT.forEach((e) => window.removeEventListener(e, flush));
-  while (queue.length) startTransition(queue.shift());
+function schedule() {
+  if (scheduled || !queue.length) return;
+  scheduled = true;
+  if (hurried) nextFrame(pump);
+  else idle(pump);
+}
+
+function pump() {
+  scheduled = false;
+  if (!queue.length) return;
+  // The section the visitor will reach first goes first.
+  const dist = queue.map(distance);
+  const [next] = queue.splice(dist.indexOf(Math.min(...dist)), 1);
+  startTransition(next.mount);
+  schedule();
+}
+
+// Any sign the visitor is heading down the page: stop waiting for idle
+// time and mount the rest back to back, still one per frame pair. They
+// used to mount together here, which put the page's three heaviest
+// commits into the first frame of the first scroll.
+function hurry() {
+  hurried = true;
+  INTENT.forEach((e) => window.removeEventListener(e, hurry));
+  scheduled = false;
+  schedule();
 }
 
 // Called by main.jsx before React replaces the prerendered snapshot.
@@ -47,22 +68,15 @@ export function captureDeferredHeights(rootEl) {
   DEFERRED_IDS.forEach((id) => {
     heights[id] = document.getElementById(id)?.offsetHeight || 0;
   });
-  INTENT.forEach((e) => window.addEventListener(e, flush, { passive: true }));
+  INTENT.forEach((e) => window.addEventListener(e, hurry, { passive: true }));
 }
 
 // The height to hold for `id`, or 0 when it should mount right away.
 export function deferredHeight(id) {
-  return flushed ? 0 : heights?.[id] || 0;
+  return hurried ? 0 : heights?.[id] || 0;
 }
 
-export function scheduleMount(mount) {
-  if (flushed) {
-    startTransition(mount);
-    return;
-  }
-  queue.push(mount);
-  if (!scheduled) {
-    scheduled = true;
-    idle(pump);
-  }
+export function scheduleMount(id, mount) {
+  queue.push({ id, mount });
+  schedule();
 }

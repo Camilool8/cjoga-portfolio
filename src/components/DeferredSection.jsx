@@ -10,11 +10,11 @@ export default function DeferredSection({ id, children }) {
   useEffect(() => {
     if (ready) return undefined;
     let live = true;
-    scheduleMount(() => live && setReady(true));
+    scheduleMount(id, () => live && setReady(true));
     return () => {
       live = false;
     };
-  }, [ready]);
+  }, [id, ready]);
 
   if (ready) return children;
   return <section id={id} aria-hidden="true" style={{ height }} />;
