@@ -2,12 +2,12 @@
 sidebar_position: 2
 title: Globant
 image: img/og/engineering-work-globant.png
-description: DevOps engineer on a multi-region Azure platform — Databricks and Unity Catalog as code, observability, IaC, and a Cilium migration in flight.
+description: DevOps engineer on a multi-region Azure platform — one deployment per environment, Databricks as code, observability, a self-service console, and every cluster on Cilium.
 slug: /engineering/work/globant
-keywords: [work, devops, azure, aks, bicep, databricks, unity catalog, globant]
+keywords: [work, devops, azure, aks, bicep, databricks, unity catalog, cilium, istio, github, globant]
 date: "2026-05-12"
 last_update:
-  date: "2026-10-30"
+  date: "2026-12-30"
   author: José Camilo Joga Guerrero
 ---
 
@@ -39,6 +39,8 @@ I'm on a long-term engagement with a very large multi-region Azure platform: 300
     'Databricks',
     'Synapse',
     'Cilium',
+    'Istio',
+    'Prometheus',
     'Key Vault',
   ]}
 />
@@ -60,17 +62,31 @@ flowchart TB
   PRD --> Out
 ```
 
-### Bicep platform
+### One deployment per environment
 
-The platform runs on [Bicep](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/overview). I didn't build the original solution, but I maintain it, extend it, and use it to deploy new services. We follow Microsoft's recommended layout of components, stacks, and `bicepparams`, with a what-if pipeline that runs on every MR (the Bicep analogue of `terraform plan`) and a dedicated deployment pipeline parameterized for the resource and the environment.
+The platform runs on [Bicep](https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/overview). I didn't build the original solution, but I maintain it, extend it, and use it to deploy new services: components, stacks, and `bicepparams`, with a what-if pipeline on every MR (the Bicep analogue of `terraform plan`) and a deployment pipeline parameterized for the resource and the environment.
 
-### Azure DevOps to GitHub Enterprise migration
+That layout is organized by resource. A request for a new environment means touching the module tree for networking, the one for AKS, the one for data, and so on. Since October 2026 I've been co-designing its replacement with the DevOps team and leadership. The platform moves from Azure DevOps to GitHub, and the unit of deployment changes from one resource to a whole environment. When a new environment or subscription is onboarded, one greenfield deployment brings it up.
 
-The platform is moving from Azure DevOps to GitHub Enterprise. I was among the first engineers to develop CI pipelines and deploy new services on the GitHub side, which means a meaningful share of "what does a service's pipeline look like here" was settled in code I wrote.
+```mermaid
+flowchart TB
+  accTitle: Bicep platform redesign — today Azure DevOps deploys networking, AKS and data one resource at a time into an environment, and in the redesign one GitHub deployment brings up the whole environment
+  subgraph Today["Today · Azure DevOps"]
+    N["Networking"] --> E1["Environment"]
+    K["AKS"] --> E1
+    D["Data"] --> E1
+  end
+  subgraph Next["Redesign · GitHub"]
+    P["One environment<br/>deployment"] --> E2["Environment<br/>networking · AKS · data"]
+  end
+  Today ==> Next
+```
+
+Most of the design is agreed. Landing zone configuration started at the end of 2026, so the build can start with the new year. It continues the earlier move to GitHub Enterprise, where I was among the first engineers to develop CI pipelines and deploy new services.
 
 ### Databricks platform
 
-Most of my recent hours go to [Databricks](https://www.databricks.com/). It started as an enablement engagement for one developer team and grew into the platform's data layer, deployed entirely as code:
+Much of my 2026 went into [Databricks](https://www.databricks.com/). It started as an enablement engagement for one developer team and grew into the platform's data layer, deployed entirely as code:
 
 - **Workspaces through Bicep.** Multiple Databricks workspaces, deployed through the same Bicep platform and pipelines as every other service. Nothing created in the portal.
 - **[Unity Catalog](https://www.databricks.com/product/unity-catalog) per region.** One metastore per region, the Databricks model, with the permissions and compute settings each workspace needs defined alongside it.
@@ -82,24 +98,27 @@ Most of my recent hours go to [Databricks](https://www.databricks.com/). It star
 
 Before Databricks, I led an enablement engagement on [**Azure Synapse**](https://azure.microsoft.com/en-us/products/synapse-analytics/): workspace deployment plus a promotion model where notebooks and pipelines move from DEV through approval gates without the team having to touch infrastructure. All third-party credentials live in Azure Key Vault and connect over private endpoints. Like Databricks, it is deployed entirely through Bicep, and I still own day-to-day support for the team.
 
-### Next: two proofs of concept
+### Next: an SRE agent plugin
 
-Two PoCs are lined up behind the Databricks work.
+An SRE agent packaged as a plugin on Anthropic's open standards — [Agent Skills](https://agentskills.io/) and the [Model Context Protocol](https://modelcontextprotocol.io/) — so the same agent ships to other teams across the organization instead of being rebuilt by each one. Ours is one of the largest practices in the company, which makes it the right place to build it first.
 
-- **Environment-oriented Bicep.** The Bicep platform is organized by resource type: one module tree for networking, one for AKS, one for data, and so on. A request for a new environment means touching all of them. The PoC re-architects the deployments around environments instead, so a greenfield environment is one deployment, not a checklist.
-- **An SRE agent plugin.** An SRE agent packaged as a plugin on Anthropic's open standards — [Agent Skills](https://agentskills.io/) and the [Model Context Protocol](https://modelcontextprotocol.io/) — so the same agent ships to other teams across the organization instead of being rebuilt by each one. Ours is one of the largest practices in the company, which makes it the right place to build it first.
+### Self-service console
 
-### Self-service data and operations portal
+This build grew out of a data-access problem. Developers needed to read from Azure SQL and MongoDB across environments, and the old path ran every query through an Azure DevOps pipeline — easy to get a parameter wrong, and before the pipeline existed it was a manual DevOps hand-off that burned hours on both sides.
 
-Another build grew out of a data-access problem. Developers needed to read from Azure SQL and MongoDB across environments, and the old path ran every query through an Azure DevOps pipeline — easy to get a parameter wrong, and before the pipeline existed it was a manual DevOps hand-off that burned hours on both sides.
+The replacement is an internal web app, and it now covers most of what a developer used to open a ticket for:
 
-The replacement is an internal web app. Developers run their queries directly and safely: production data comes back with PII masked, and anything hitting PRD waits on a dynamic approval queue where an admin is notified and can approve with a single click from their panel. The same app exposes gated Kubernetes operations — restart a workload, or change its resource requests, limits, or replica counts — so load-testing teams can drive their own performance runs. Every action is audited and gated by people accountable for it.
+- **Databases.** Every database is onboarded. Developers run queries directly, personal data comes back masked, and sensitive requests wait in an approval queue an admin clears with one click.
+- **Kubernetes operations.** Restart a workload, or change its resource requests, limits, or replica counts, inside set bounds. Load-testing teams drive their own performance runs with it.
+- **Container logs and monitoring.** Read a service's logs and its health in the same place, without cluster access.
 
-I lead the build, and brought leadership and other DevOps engineers onto it for the features that make it easier to manage and nicer to use. The feature set is live on many environments, and developers, data analysts, QA and the load-performance teams use it every day; DevOps likes it as much, because it takes most of the request overhead off the team. The global production rollout across every region is still in progress, and the features keep growing with the platform. The bet is that it becomes the standard that moves the group from DevOps toward a platform team.
+Every action is audited. I lead the build, and brought leadership and other DevOps engineers onto it. Developers, data analysts, QA, and the load-performance teams use it across the lower environments, and it takes most of the request overhead off DevOps. The production rollout is planned for 2027.
 
-### AKS to Cilium migration (in flight)
+### Cilium, and handing the rest to Azure
 
-The platform is currently migrating off a number of public AKS clusters onto new ones running [Cilium](https://cilium.io/). The new clusters need to be wired into the 300+ apps' systems, networking, and permissions, which is not something one person can drive end-to-end. I'm soloing one of the environments — building the cluster, validating connectivity, and writing the smoke-check and deployment helpers that each app set runs through on the way over.
+Every AKS cluster on the platform now runs on [Cilium](https://cilium.io/). The new clusters had to be wired into the systems, networking, and permissions of 300+ apps, so the team split the work by environment. I owned three: two non-production and one production. For each, that meant building the cluster, validating connectivity, and writing the smoke-check and deployment helpers each app set ran through on the way over.
+
+The platform also moved to Azure-managed [Istio](https://istio.io/), a managed ingress gateway, managed [Prometheus](https://prometheus.io/), and managed Grafana. That leaves fewer components for the team to patch and upgrade itself.
 
 ### Self-healing automation
 

@@ -4,20 +4,23 @@ title: kubestronaut-sim
 image: img/og/learn-kubestronaut-sim.png
 description: An open-source exam simulator for the Kubestronaut certifications — one command boots a real Kubernetes cluster on your machine, draws a fresh exam every attempt, and grades on behavior, not YAML.
 slug: /learn/kubestronaut-sim
-keywords: [kubestronaut, kubernetes, exam simulator, ckad, kcna, cka, kcsa, cks, kind, open source]
+keywords: [kubestronaut, kubernetes, exam simulator, ckad, kcna, cka, ckne, kcsa, cks, kind, open source]
 date: "2026-08-10"
+last_update:
+  date: "2026-12-30"
+  author: José Camilo Joga Guerrero
 ---
 
 import TechStackGrid from '@site/src/components/TechStackGrid';
 
 # kubestronaut-sim
 
-The simulator lives on GitHub at [Camilool8/kubestronaut-sim](https://github.com/Camilool8/kubestronaut-sim), with a landing page at [camilool8.github.io/kubestronaut-sim](https://camilool8.github.io/kubestronaut-sim/). It exists because I wanted to sit the Kubernetes exams as many times as I needed, on a real cluster, without paying per attempt — and nothing open source covered the [Kubestronaut](https://www.cncf.io/training/kubestronaut/) path. This page is the framing: what it is, how it grades, and how to run it. The README and docs on GitHub stay the source of truth.
+The simulator lives on GitHub at [Camilool8/kubestronaut-sim](https://github.com/Camilool8/kubestronaut-sim), with a landing page at [camilool8.github.io/kubestronaut-sim](https://camilool8.github.io/kubestronaut-sim/). It exists because I wanted to sit the Kubernetes exams as many times as I needed, on a real cluster, without paying per attempt — and nothing open source covered the [Kubestronaut](https://www.cncf.io/training/kubestronaut/) path. This page is the framing: what it is, how it grades, and how to run it. The [documentation](https://camilool8.github.io/kubestronaut-sim/docs/) stays the source of truth. To learn a topic before drilling it, start with the companion course, [kubestronaut-learn](/learn/kubestronaut-learn).
 
 <GuideSource
   repo="Camilool8/kubestronaut-sim"
   href="https://github.com/Camilool8/kubestronaut-sim"
-  note="The simulator; its README and docs stay the source of truth"
+  note="The simulator; its docs stay the source of truth"
 />
 
 ## What it is
@@ -48,22 +51,26 @@ Four Go services with zero third-party dependencies, a React SPA, eight containe
 
 | Bank | Engine | Time | Pass |
 |---|---|---|---|
+| CKA | Hands-on | 120 min | 66% |
 | CKAD | Hands-on | 120 min | 66% |
 | KCNA | Multiple choice | 90 min | 75% |
+| CKNE Theory Practice | Multiple choice | 90 min | 67% |
 
-Each attempt is exam-length, drawn from a pool several times that size — and the pools keep moving: new questions land, and questions are retired as the features they test deprecate, so the exact counts live in the repository, not here. Every question is original — no exam dumps, enforced as a repository rule, not a promise. CKA, KCSA, and CKS sit in the catalog as coming soon. The CKA bank is in progress now, built as my own prep for the exam; the write-up comes after I pass.
+Each attempt is exam-length, drawn from a pool several times that size — and the pools keep moving: new questions land, and questions are retired as the features they test deprecate, so the exact counts live in the repository, not here. Every question is original — no exam dumps, enforced as a repository rule, not a promise.
+
+CKA runs on a five-node cluster with root SSH to every node, the control plane included, and the disruptive tasks (repairing the scheduler, joining a machine with kubeadm, restoring etcd) get clusters of their own. CKNE Theory Practice comes in seven languages, with questions by Diego Machado. The real CKNE is performance-based, so this bank drills the knowledge behind it and doesn't count toward the Kubestronaut path. KCSA and CKS sit in the catalog as coming soon.
 
 ## Two engines, one format
 
 Both engines share one `exam.yaml` schema and everything around it — the draw, the timer, the modes, the weighted scoring, the attempt history.
 
-The **hands-on engine** (CKAD) boots a real kind cluster. It runs Calico instead of the default kindnet specifically so NetworkPolicy questions can be graded on whether traffic is actually denied, plus ingress-nginx, a local Helm repository, and an in-cluster registry. You work over SSH in a desktop terminal, exactly like the exam.
+The **hands-on engine** (CKA and CKAD) boots a real kind cluster. It runs Calico instead of the default kindnet specifically so NetworkPolicy questions can be graded on whether traffic is actually denied, plus ingress-nginx, metrics-server, a local Helm repository, and an in-cluster registry. The CKA bank adds a real Gateway API controller. You work over SSH in a desktop terminal, exactly like the exam.
 
-The **MCQ engine** (KCNA) has nothing to boot — an attempt starts in seconds and the exam screen works on a phone. The answer key stays server-side, and every solution explains why the right answer is right and why each distractor is wrong.
+The **MCQ engine** (KCNA and CKNE) has nothing to boot — an attempt starts in seconds and the exam screen works on a phone. The answer key stays server-side, and every solution explains why the right answer is right and why each distractor is wrong.
 
 ## Every attempt is a fresh draw
 
-Each sitting draws its questions from the bigger pool, stratified to the published curriculum weights — every domain contributes exactly its share, every time. CKAD adds a second axis: a quick/core/deep difficulty mix, so a draw is never a wall of long multi-step tasks. Draws are seeded and replayable after the fact, which means you train on real skill under changing situations, not on memorizing a fixed question list.
+Each sitting draws its questions from the bigger pool, stratified to the published curriculum weights — every domain contributes exactly its share, every time. CKA and CKAD add a second axis: a quick/core/deep difficulty mix, so a draw is never a wall of long multi-step tasks. Draws are seeded and replayable after the fact, which means you train on real skill under changing situations, not on memorizing a fixed question list.
 
 ## Graded on behavior, not YAML
 
@@ -79,11 +86,22 @@ Hands-on grading runs each question's shell validators against your cluster: a p
 
 The score report gives two numbers — curriculum-weighted percent against the bank's pass mark, and raw points — plus per-question verdicts with the exact checks that scored them, a domain breakdown ordered weakest-first, and a pacing breakdown by difficulty tier. Across attempts, a weakest-domains list offers a one-click drill.
 
+## What changed recently
+
+The last days of December went into making attempts trustworthy:
+
+- **Clean machines.** A new attempt starts on clean machines, with nothing left from the last one.
+- **Your place is kept.** A reload returns to the question you had open.
+- **Options move.** Multiple-choice options change order on every attempt, and an option's length no longer gives the answer away.
+- **New CKA and CKAD tasks.** Joining a machine with kubeadm, a claim that finds no volume, Pod Security admission, and a task that needs metrics-server.
+- **Every hands-on task is solved and graded in CI** when one of them changes.
+- **The documentation has its own [site](https://camilool8.github.io/kubestronaut-sim/docs/)**, with search.
+
 ## Run it
 
-Requirements: Docker Desktop (or docker + compose v2) and about 9 GB of free RAM.
+Requirements: Docker Desktop (or docker + compose v2) with 4 GB of memory and 25 GB of disk, or 8 GB and 40 GB for CKA.
 
-Clone the repository, run the preflight check of RAM, disk, and tools (`./sim doctor`), then start the stack (`./sim up`):
+Clone the repository, run the preflight check of RAM, disk, and tools (`./sim doctor`), then start the stack (`./sim up`), which downloads published images for Intel and ARM:
 
 ```bash
 git clone https://github.com/Camilool8/kubestronaut-sim

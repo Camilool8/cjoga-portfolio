@@ -12,12 +12,13 @@ const READER_PATHS = [
     id: "studying",
     title: "If you’re studying",
     intro:
-      "Exam guides for RHCSA, RHCE and CKAD, and kubestronaut-sim, the open-source exam simulator I built.",
+      "Exam guides for RHCSA, RHCE and CKAD, and the open-source exam simulator and Kubernetes course I built.",
     rows: [
       { to: "/learn/rhcsa", label: "RHCSA (EX200) guide" },
       { to: "/learn/rhce", label: "RHCE (EX294) guide" },
       { to: "/learn/ckad", label: "CKAD guide" },
       { to: "/learn/kubestronaut-sim", label: "kubestronaut-sim" },
+      { to: "/learn/kubestronaut-learn", label: "kubestronaut-learn" },
     ],
   },
   {

@@ -7,7 +7,7 @@ slug: /engineering/work/arctiq
 keywords: [work, devops, aws, eks, terraform, fluxcd, gitlab, soc 2, secureframe, nutanix, nkp, spectro cloud, palette, arctiq, shadow-soft]
 date: "2026-05-12"
 last_update:
-  date: "2026-10-30"
+  date: "2026-12-30"
   author: José Camilo Joga Guerrero
 ---
 
@@ -103,7 +103,7 @@ The client is expanding into new regions, and that set the agenda for late 2026:
 
 The SOC 2 side runs on [Secureframe](https://secureframe.com/). It connects read-only to the cloud accounts and to the identity, HR and code tools, collects evidence and tests controls continuously, and flags a control as soon as it drifts. Its reporting turns readiness into goals with owners and dates, so "are we ready for the audit" gets a number instead of an opinion. It sits on top of the controls already built into delivery: the pipeline produces the evidence, and Secureframe tracks it.
 
-Underneath the expansion, the platform work continues: consolidating what we built into something the client can run as a proper internal platform. We're formalizing the platform team, documenting the self-service tools and the expected developer workflow, and writing down our internal definitions for things that vary too much team to team. The architecture itself is documented as code with [D2](https://d2lang.com/), so the diagrams live beside the platform and change with it. Cost and security are the two big themes of 2026 — [**KubeCost**](https://www.kubecost.com/) for cluster-level cost visibility, [**GuardDuty**](https://aws.amazon.com/guardduty/) and [**WAF**](https://aws.amazon.com/waf/) for the security perimeter, and [**Karpenter**](https://karpenter.sh/) coming up next for smarter node autoscaling.
+Underneath the expansion, the platform work continues: consolidating what we built into something the client can run as a proper internal platform. We're formalizing the platform team, documenting the self-service tools and the expected developer workflow, and writing down our internal definitions for things that vary too much team to team. The architecture itself is documented as code with [D2](https://d2lang.com/), so the diagrams live beside the platform and change with it. Cost and security are the two big themes going into 2027, next to the monitoring and the wider SRE and DevSecOps backlog — [**KubeCost**](https://www.kubecost.com/) for cluster-level cost visibility, [**GuardDuty**](https://aws.amazon.com/guardduty/) and [**WAF**](https://aws.amazon.com/waf/) for the security perimeter, and [**Karpenter**](https://karpenter.sh/) coming up next for smarter node autoscaling.
 
 ## Teaching Azure to a client team
 
@@ -113,7 +113,9 @@ The arc ran from the ground up: cloud computing fundamentals and the IaaS / PaaS
 
 ## Nutanix: from OpenShift to NKP
 
-Another 2026 engagement was a showcase for a customer moving from OpenShift to Nutanix. I deployed [Nutanix Kubernetes Platform](https://www.nutanix.com/products/kubernetes-management-platform) (NKP) under the Ultimate license, the tier with fleet management, multi-tenancy, GitOps and centralized observability, and delivered three things: the architecture, the deployment, and the documentation the customer's team needed to take ownership of it. To prepare, I took the NKP courses on Nutanix University. I'm not certified on NKP yet.
+A client had Nutanix hardware running AHV in its datacenter and wanted to move from OpenShift to the [Nutanix Kubernetes Platform](https://www.nutanix.com/products/kubernetes-management-platform) (NKP). I set up the development cluster under the Ultimate license, the tier with fleet management, multi-tenancy, GitOps and centralized observability, along with the automation around it.
+
+Then came the part that decides whether a platform survives its consultants. I wrote branded documentation for cluster setup, automation and upgrades, and ran workshops for the client's staff before handoff, so the people who own the platform had already worked through it. The project closed in late 2026. To prepare, I took the NKP courses on Nutanix University. I'm not certified on NKP yet.
 
 ## Spectro Cloud Palette
 

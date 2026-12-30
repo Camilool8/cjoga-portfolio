@@ -1,0 +1,74 @@
+---
+sidebar_position: 6
+title: kubestronaut-learn
+image: img/og/learn-kubestronaut-learn.png
+description: A free, open-source Kubernetes course — 148 short lessons, one animated diagram per step, and a source behind every claim.
+slug: /learn/kubestronaut-learn
+keywords: [kubestronaut, kubernetes, course, kcna, cka, ckad, lessons, astro, open source]
+date: "2026-12-30"
+---
+
+import TechStackGrid from '@site/src/components/TechStackGrid';
+
+# kubestronaut-learn
+
+The course is live at [camilool8.github.io/kubestronaut-learn](https://camilool8.github.io/kubestronaut-learn/), and its code is on GitHub at [Camilool8/kubestronaut-learn](https://github.com/Camilool8/kubestronaut-learn). The [simulator](/learn/kubestronaut-sim) tests what you know. This teaches it.
+
+<GuideSource
+  repo="Camilool8/kubestronaut-learn"
+  href="https://github.com/Camilool8/kubestronaut-learn"
+  note="The lessons, the scene engine that draws them, and the tests"
+/>
+
+![Lesson 4.4 of the course: a Deployment on top, two ReplicaSets below it, and a Service in front. The old ReplicaSet has three running Pods and the new one has its first Pod starting.](/img/learn/lesson-4-4.webp)
+
+*Lesson 4.4, step 6: a rolling update adds one extra Pod before it stops an old one. Drawn by the course's scene engine, in this site's colors.*
+
+## What it is
+
+**Goal.** Take someone from "what is a container" to running a cluster, in steps short enough to finish.
+
+**Approach.** Each step is one animated diagram and a few sentences. You press Next, the cluster changes, and the text says why. There is no account and nothing to install.
+
+**Stack.**
+
+<TechStackGrid
+  compact
+  items={[
+    { name: 'Astro', href: 'https://astro.build/' },
+    { name: 'TypeScript', href: 'https://www.typescriptlang.org/' },
+    { name: 'Vitest', href: 'https://vitest.dev/' },
+    { name: 'Playwright', href: 'https://playwright.dev/' },
+  ]}
+/>
+
+The site is static, and the isometric scene engine behind the diagrams is written from scratch for the course.
+
+## What it covers
+
+21 chapters in four parts:
+
+| Part | Chapters |
+|---|---|
+| Foundations | Why any of this exists, containers, the cluster, the API |
+| Workloads and networking | Workloads, configuration and identity, networking (two chapters), storage |
+| Operations and security | Resources, scheduling, scaling, security, extending, operations, observability, delivery |
+| Ecosystem and AI | The cloud native ecosystem, architecture patterns, AI workloads, operating Kubernetes with AI agents |
+
+## Every claim has a source
+
+Each step links to the documents behind it. A lesson that says how the scheduler behaves points to the page that says so, and you can check it in one click.
+
+## From lesson to exam
+
+The exam page maps the KCNA, CKA, and CKAD domains to the chapters that cover them, with practice questions. About half the lessons end with an exercise to run on a cluster, and lessons point to the simulator tasks that test the same skill. Read the lesson, do the exercise, then sit the exam in the [simulator](/learn/kubestronaut-sim).
+
+## Contributing
+
+Mistakes and questions go to [GitHub issues](https://github.com/Camilool8/kubestronaut-learn/issues). The code is Apache-2.0 and the lessons are CC BY-SA 4.0.
+
+*kubestronaut-learn is a community project, not affiliated with or endorsed by the Cloud Native Computing Foundation or the Linux Foundation.*
+
+import AuthorCard from '@site/src/components/AuthorCard';
+
+<AuthorCard />

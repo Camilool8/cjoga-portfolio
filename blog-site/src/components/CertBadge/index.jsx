@@ -20,6 +20,9 @@ const VENDOR_ICONS = {
   'Red Hat': { Icon: FaRedhat, color: '#ee0000' },
   Dynatrace: { Icon: SiDynatrace, color: '#1496ff' },
   GitLab: { Icon: SiGitlab, color: '#fc6d26' },
+  // No official mark in the icon sets: the portfolio's FinOps green on a
+  // generic award, as with Technology Partners.
+  'FinOps Foundation': { Icon: FaAward, color: '#13c08a' },
   'Technology Partners': { Icon: FaAward, color: null },
   // No react-icon: Spectro Cloud's official mark, in its own colours.
   'Spectro Cloud': { image: '/img/logos/spectrocloud-mark.svg' },
