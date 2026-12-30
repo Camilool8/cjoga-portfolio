@@ -79,7 +79,6 @@ function TerraformGraphLive({ color }) {
                   fontWeight: 700,
                   width: "8px",
                   textAlign: "center",
-                  filter: `drop-shadow(0 0 3px ${c}99)`,
                 }}
               >
                 {line.sym}
@@ -124,7 +123,6 @@ function TerraformGraphLive({ color }) {
           style={{
             color,
             display: "flex",
-            filter: `drop-shadow(0 4px 12px ${color}88)`,
           }}
         >
           <SiTerraform style={{ fontSize: "1.7rem" }} />

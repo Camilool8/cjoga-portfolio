@@ -1205,6 +1205,37 @@ body {
   animation: blink 1.1s step-end infinite;
 }
 
+/* Course lesson: the text beside the picture it explains */
+.lesson__body {
+  display: grid;
+  grid-template-columns: 0.8fr 1.4fr;
+  min-height: 26em;
+}
+
+.lesson__next {
+  justify-self: start;
+  margin-top: 0.4em;
+  padding: 0.5em 1em;
+  border-radius: 0.5em;
+  background: var(--accent);
+  color: #06080d;
+  font-weight: 600;
+}
+
+.lesson__stage {
+  display: grid;
+  place-items: center;
+  padding: 1em;
+  background-color: var(--bg-void);
+  background-image: radial-gradient(rgba(226, 232, 240, 0.07) 1px, transparent 1px);
+  background-size: 1.6em 1.6em;
+}
+
+.lesson__stage img {
+  width: 100%;
+  height: auto;
+}
+
 /* In a project card the view fills the 16:9 preview */
 .uishot-card {
   aspect-ratio: 16 / 9;
@@ -1221,6 +1252,27 @@ body {
   border-bottom-right-radius: 0;
   border-bottom: 0;
   transition: transform 0.6s var(--ease-out-expo);
+}
+
+/* Card media has a size of its own (a fixed height or a 16:9 box), so
+   the browser can skip its layout and paint until it nears the screen,
+   and a tile that mounts or animates never re-lays out the page. */
+.live-tile,
+.project-preview,
+.uishot-card {
+  content-visibility: auto;
+}
+
+/* A full-width card sets the view beside its text instead of above it */
+@media (min-width: 1024px) {
+  .project-card--row {
+    flex-direction: row;
+  }
+  .project-card--row .uishot-card {
+    flex: 0 0 60%;
+    border-bottom: 0;
+    border-right: 1px solid var(--border-subtle);
+  }
 }
 
 .project-card:hover .uishot-card .uishot__frame {

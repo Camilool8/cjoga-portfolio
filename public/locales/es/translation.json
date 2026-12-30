@@ -103,13 +103,13 @@
         "Opero una plataforma Azure multi-región — más de 300 servicios sobre AKS, desplegados mediante pipelines de Azure DevOps y PowerShell",
         "Opero la plataforma de Databricks como código — múltiples workspaces desplegados con Bicep, un metastore de Unity Catalog por región con sus permisos y configuración de cómputo, y clústeres de propósito general dedicados por entorno en cada workspace",
         "Integré agentes de Claude en la plataforma de CI/CD — un agente de seguridad autónomo escanea repositorios, abre issues en GitHub bajo su propia identidad y luego bloquea cualquier PR posterior que toque ese código hasta resolver el issue que levantó",
-        "Construí pipelines de Azure DevOps que despliegan los jobs de Databricks e instalan sus dependencias en los clústeres a partir de notebooks versionados en Git",
+        "Completé con el equipo la migración de AKS a Cilium, a cargo de tres entornos (uno de producción), y el paso a Istio, ingress gateway, Prometheus y Grafana gestionados; automaticé la recuperación de incidentes que antes se resolvían a mano",
         "Construí el tooling de los agentes — skills, hooks y sub-agentes con personas propias que convierten la salida de Snyk en un comentario legible en el PR, y servidores MCP que exponen herramientas internas — corriendo sobre AKS como GitHub Apps con tokens de alcance limitado y corta duración y Workload Identity hacia Key Vault",
-        "Lidero un portal de autoservicio para acceso auditado y con PII enmascarada a Azure SQL y MongoDB tras una cola de aprobación con un clic, además de operaciones de Kubernetes controladas — en producción en muchos entornos para desarrolladores, analistas de datos, QA y equipos de pruebas de carga",
+        "Lidero una consola de autoservicio en los entornos inferiores — bases de datos con PII enmascarada y aprobación con un clic, operaciones de Kubernetes, logs y monitoreo — para desarrolladores, analistas de datos, QA y pruebas de carga",
+        "Construí pipelines de Azure DevOps que despliegan los jobs de Databricks e instalan sus dependencias en los clústeres a partir de notebooks versionados en Git",
         "Lideré la consolidación de todas las alertas y dashboards en un único repositorio de alertas como código y un pipeline GitOps que cubre todos los entornos y regiones",
-        "Preparo dos PoC: una rearquitectura de los despliegues de Bicep orientada a entornos, para que un entorno nuevo sea un solo despliegue, y un plugin de agente SRE sobre los estándares abiertos de Anthropic (Agent Skills, MCP) para distribuirlo a equipos de toda la organización",
+        "Codiseño el paso de la plataforma Bicep de Azure DevOps a GitHub, rediseñada de despliegues por recurso a despliegues por entorno para que un nuevo entorno o suscripción sea un solo despliegue desde cero; junto a ello, un plugin de agente SRE sobre los estándares abiertos de Anthropic (Agent Skills, MCP)",
         "Mantengo y extiendo la plataforma de infraestructura en Bicep, y habilité Azure Synapse para un equipo de desarrollo con un modelo de promoción controlado, desplegado íntegramente como código",
-        "Impulso la migración en curso de clústeres de AKS hacia Cilium, y reemplazo la remediación manual de incidentes con automatización de auto-recuperación",
         "Automaticé la habilitación de GitHub Copilot en múltiples organizaciones bajo una misma instancia enterprise — licencias, accesos y presupuesto por organización — más orquestación de workflow dispatch y variables que mantiene consistente la estructura de los pipelines entre equipos"
       ]
     },
@@ -147,7 +147,7 @@
       "responsibilities": [
         "Diseñé y lideré la migración de más de 60 aplicaciones desde una instalación de Rancher hecha a mano hacia una plataforma gestionada de AWS EKS — FluxCD, GitLab CI y Terraform",
         "Integré controles de SOC 2 en la entrega — verificaciones automáticas de CI/CD, política de IaC y gating de merge requests en GitLab en entornos inferiores y de producción",
-        "Entregué un despliegue de Nutanix Kubernetes Platform (NKP) Ultimate para un cliente que migra de OpenShift a Nutanix — arquitectura, despliegue y la documentación que su equipo necesitaba para asumir la operación",
+        "Entregué un clúster de desarrollo de Nutanix (NKP Ultimate sobre AHV) a un cliente que dejaba OpenShift — arquitectura, automatización, documentación de instalación y actualización, y talleres para su personal antes del traspaso",
         "Consolidé la dispersión de “una rama por equipo” en namespaces por equipo, recortando entre 5 y 8 veces la superficie desplegada redundante",
         "Construí observabilidad desde cero — instrumentación con OpenTelemetry y Grafana, Loki y trazas distribuidas en cada aplicación",
         "Mentor del equipo local: superviso la salud de los proyectos de mis compañeros y los guío en nube, Kubernetes y seguridad; impartí talleres de Terraform que llevaron a los equipos de desarrollo a la infraestructura autogestionada",
@@ -187,6 +187,16 @@
         "React",
         "Kubernetes",
         "Docker"
+      ]
+    },
+    "kubestronautLearn": {
+      "title": "Kubestronaut Learn",
+      "description": "Un curso de Kubernetes gratuito y open source — 148 lecciones cortas donde cada paso es un diagrama animado y unas pocas frases, y cada afirmación enlaza a su fuente. Cubre KCNA, CKA y CKAD, y se complementa con el simulador.",
+      "tech": [
+        "Astro",
+        "TypeScript",
+        "Playwright",
+        "Kubernetes"
       ]
     },
     "cicd": {
@@ -251,6 +261,7 @@
     "headingMuted": "Código abierto, el clúster que opero y trabajo de plataformas en mis empleos.",
     "links": {
       "sim": "Guía del simulador",
+      "learn": "Resumen del curso",
       "lab": "Resumen del clúster",
       "arctiq": "Relato de Arctiq",
       "globant": "Relato de Globant",
@@ -258,7 +269,8 @@
     },
     "shots": {
       "sim": "El simulador Kubestronaut en pleno examen: una tarea de CKAD a la izquierda y el escritorio del examen con una sesión de kubectl en vivo a la derecha.",
-      "lab": "Mapa de Headlamp del clúster K3s, filtrado a los namespaces de plataforma: External Secrets, cert-manager, Envoy Gateway, OpenBao y el simulador."
+      "lab": "Mapa de Headlamp del clúster K3s, filtrado a los namespaces de plataforma: External Secrets, cert-manager, Envoy Gateway, OpenBao y el simulador.",
+      "learn": "Una lección de Kubestronaut Learn: el texto del paso a la izquierda y, a la derecha, un diagrama isométrico del clúster que describe."
     }
   },
   "certifications": {
@@ -293,6 +305,9 @@
       },
       "spectro": {
         "tagline": "Palette · Kubernetes, repetible"
+      },
+      "finops": {
+        "tagline": "Gestión de costos en la nube"
       }
     },
     "awsSolutionsArchitect": {
@@ -317,8 +332,7 @@
     },
     "cka": {
       "name": "Certified Kubernetes Administrator (CKA)",
-      "issuer": "The Linux Foundation",
-      "date": "Objetivo: 30 nov. 2026"
+      "issuer": "The Linux Foundation"
     },
     "rhcsa": {
       "name": "Red Hat Certified System Administrator (RHCSA)",
@@ -365,7 +379,12 @@
       "issuer": "Spectro Cloud",
       "date": "2026"
     },
-    "headingMuted": "Los fundamentos detrás del trabajo."
+    "headingMuted": "Los fundamentos detrás del trabajo.",
+    "finops": {
+      "name": "FinOps Certified Practitioner",
+      "issuer": "FinOps Foundation",
+      "date": "2026"
+    }
   },
   "contact": {
     "title": "¿Buscas a alguien para tu equipo de plataforma?",

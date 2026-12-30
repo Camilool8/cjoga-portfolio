@@ -75,7 +75,6 @@ function RedHatRadarLive({ color }) {
                     fontSize: "0.85rem",
                     lineHeight: 1,
                     display: "inline-block",
-                    filter: "drop-shadow(0 0 3px #22c55e)",
                   }}
                   animate={reduced ? {} : { opacity: [0.55, 1, 0.55] }}
                   transition={{
@@ -116,7 +115,6 @@ function RedHatRadarLive({ color }) {
           style={{
             color,
             display: "flex",
-            filter: `drop-shadow(0 4px 12px ${color}88)`,
           }}
         >
           <FaRedhat style={{ fontSize: "1.7rem" }} />

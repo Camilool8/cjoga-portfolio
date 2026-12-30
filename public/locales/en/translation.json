@@ -103,13 +103,13 @@
         "Operate a multi-region Azure platform — 300+ services on AKS, released through Azure DevOps pipelines and PowerShell",
         "Run the Databricks platform as code — multiple workspaces deployed through Bicep, a Unity Catalog metastore per region with its permissions and compute settings, and dedicated general-purpose clusters per environment in every workspace",
         "Embedded Claude agents into the CI/CD platform — an autonomous security agent scans repositories, files GitHub issues under its own identity, then blocks any later PR touching that code until the issue it raised is resolved",
-        "Built Azure DevOps pipelines that deploy Databricks jobs and install their dependencies on the clusters from Git-sourced notebooks",
+        "Completed the AKS migration to Cilium with the team, owning three environments (two non-production, one production), alongside the move to Azure-managed Istio, ingress gateway, Prometheus, and Grafana; replaced manual incident remediation with self-healing automation",
         "Built the agent tooling — skills, hooks, and sub-agent personas that turn Snyk output into a readable PR comment, and MCP servers exposing internal tooling — running on AKS as GitHub Apps with short-lived scoped tokens and Workload Identity into Key Vault",
-        "Lead a self-service portal for audited, PII-masked access to Azure SQL and MongoDB behind a one-click approval queue, plus gated Kubernetes operations — live on many environments for developers, data analysts, QA and load-testing teams",
+        "Lead a self-service console across the lower environments — audited, PII-masked database access behind a one-click approval queue, gated Kubernetes operations, container logs, and monitoring — for developers, data analysts, QA, and load-testing teams",
+        "Built Azure DevOps pipelines that deploy Databricks jobs and install their dependencies on the clusters from Git-sourced notebooks",
         "Led the consolidation of every alert and dashboard into one alerts-as-code repository and GitOps release pipeline covering all environments and regions",
-        "Lined up two PoCs: an environment-oriented re-architecture of the Bicep deployments so a greenfield environment is one deployment, and an SRE agent plugin on Anthropic's open standards (Agent Skills, MCP) for distribution to teams across the organization",
+        "Co-designing the move of the Bicep platform from Azure DevOps to GitHub, re-architected from per-resource to per-environment deployments so a new environment or subscription is one greenfield deployment; next to it, an SRE agent plugin on Anthropic's open standards (Agent Skills, MCP)",
         "Maintain and extend the Bicep infrastructure platform, and enabled Azure Synapse for a developer team with a gated promotion model, deployed entirely as code",
-        "Drive an in-flight migration of AKS clusters onto Cilium, and replace manual incident remediation with self-healing automation",
         "Automated GitHub Copilot enablement across multiple orgs under one enterprise — seats, access, per-org budget — plus workflow-dispatch and variable orchestration that keeps pipeline structure consistent across teams"
       ]
     },
@@ -147,7 +147,7 @@
       "responsibilities": [
         "Designed and led the migration of 60+ applications from a hand-built Rancher setup to a managed AWS EKS platform — FluxCD, GitLab CI, and Terraform",
         "Embedded SOC 2 controls into delivery — automated CI/CD checks, IaC policy, and GitLab merge-request gating across lower and production environments",
-        "Delivered a Nutanix Kubernetes Platform (NKP) Ultimate deployment for a customer moving from OpenShift to Nutanix — architecture, deployment, and the documentation their team needed to take ownership",
+        "Delivered a Nutanix Kubernetes Platform (NKP) Ultimate development cluster on AHV for a customer moving off OpenShift — architecture, deployment, automation, branded setup and upgrade documentation, and staff workshops before handoff",
         "Consolidated branch-per-team sprawl into per-team namespaces, cutting 5–8× of redundant deployed surface",
         "Built observability from zero — OpenTelemetry instrumentation with Grafana, Loki, and distributed traces across every application",
         "Local team mentor: oversee the health of peers' projects and guide them on cloud, Kubernetes, and security; led Terraform workshops that moved dev teams to self-service infrastructure",
@@ -187,6 +187,16 @@
         "React",
         "Kubernetes",
         "Docker"
+      ]
+    },
+    "kubestronautLearn": {
+      "title": "Kubestronaut Learn",
+      "description": "A free, open-source Kubernetes course — 148 short lessons where each step is one animated diagram and a few sentences, and every claim links to its source. It covers the KCNA, CKA, and CKAD, and pairs with the simulator.",
+      "tech": [
+        "Astro",
+        "TypeScript",
+        "Playwright",
+        "Kubernetes"
       ]
     },
     "cicd": {
@@ -251,6 +261,7 @@
     "headingMuted": "Open source, the cluster I run, and platform work on the job.",
     "links": {
       "sim": "Simulator guide",
+      "learn": "Course overview",
       "lab": "Cluster overview",
       "arctiq": "Arctiq write-up",
       "globant": "Globant write-up",
@@ -258,7 +269,8 @@
     },
     "shots": {
       "sim": "The Kubestronaut simulator mid-exam: a CKAD task on the left, the exam desktop with a live kubectl session on the right.",
-      "lab": "Headlamp map of the K3s cluster, filtered to platform namespaces: External Secrets, cert-manager, Envoy Gateway, OpenBao and the simulator."
+      "lab": "Headlamp map of the K3s cluster, filtered to platform namespaces: External Secrets, cert-manager, Envoy Gateway, OpenBao and the simulator.",
+      "learn": "A lesson from Kubestronaut Learn: the step’s text on the left, and on the right an isometric diagram of the cluster it describes."
     }
   },
   "certifications": {
@@ -293,6 +305,9 @@
       },
       "spectro": {
         "tagline": "Palette · Kubernetes made repeatable"
+      },
+      "finops": {
+        "tagline": "Cloud cost management"
       }
     },
     "awsSolutionsArchitect": {
@@ -317,8 +332,7 @@
     },
     "cka": {
       "name": "Certified Kubernetes Administrator (CKA)",
-      "issuer": "The Linux Foundation",
-      "date": "Target: Nov 30, 2026"
+      "issuer": "The Linux Foundation"
     },
     "rhcsa": {
       "name": "Red Hat Certified System Administrator (RHCSA)",
@@ -365,7 +379,12 @@
       "issuer": "Spectro Cloud",
       "date": "2026"
     },
-    "headingMuted": "The fundamentals behind the work."
+    "headingMuted": "The fundamentals behind the work.",
+    "finops": {
+      "name": "FinOps Certified Practitioner",
+      "issuer": "FinOps Foundation",
+      "date": "2026"
+    }
   },
   "contact": {
     "title": "Hiring for a platform team?",

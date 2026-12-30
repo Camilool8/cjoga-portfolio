@@ -23,6 +23,7 @@ import {
 import { FiArrowUpRight } from "react-icons/fi";
 import SectionHeading from "./SectionHeading";
 import ClusterMap from "./uishots/ClusterMap";
+import LessonStage from "./uishots/LessonStage";
 import SimWorkspace from "./uishots/SimWorkspace";
 
 const HANDBOOK_URL = "https://blog.cjoga.cloud";
@@ -32,7 +33,7 @@ const HANDBOOK_URL = "https://blog.cjoga.cloud";
 // No fake screenshots — what you see is the stack the project actually runs on.
 // Every card links to the handbook write-up that tells the full story,
 // and names that destination. Spans tile the hairline grid with no
-// orphan cell: 2+6 on two columns, 2+1/3/1+2 on three.
+// orphan cell: 2/1+1/2/1+1/1+1 on two columns, 2+1/1+2/3/3 on three.
 const projects = [
   {
     key: "kubestronautSim",
@@ -61,6 +62,14 @@ const projects = [
     accent: "#b08aff",
     icons: [SiTerraform, VscAzure, VscAzureDevops],
     caseStudy: `${HANDBOOK_URL}/engineering/work/fl-betances`,
+  },
+  {
+    key: "kubestronautLearn",
+    link: "learn",
+    shot: "learn",
+    span: "md:col-span-2",
+    color: "#38bdf8",
+    caseStudy: `${HANDBOOK_URL}/learn/kubestronaut-learn`,
   },
   {
     key: "monitoring",
@@ -93,13 +102,15 @@ const projects = [
     key: "containerization",
     link: "lab",
     shot: "lab",
-    span: "lg:col-span-2",
+    span: "lg:col-span-3 project-card--row",
     color: "#ffc61c",
     accent: "#ffdd73",
     icons: [SiKubernetes, SiCloudflare, FaServer],
     caseStudy: `${HANDBOOK_URL}/engineering/lab/overview`,
   },
 ];
+
+const SHOTS = { sim: SimWorkspace, learn: LessonStage, lab: ClusterMap };
 
 function ProjectPreview({ project }) {
   const [IconA, IconB, IconC] = project.icons;
@@ -121,16 +132,15 @@ function ProjectPreview({ project }) {
           backgroundImage: `radial-gradient(circle at 30% 50%, ${project.color}26 0%, transparent 55%)`,
         }}
       />
+      {/* The grid fades out under a gradient of the ground colour, and the
+          mark's glow is a gradient too: a mask or a drop-shadow filter on
+          each card cost a shader compile the first time it scrolled in. */}
       <div
         className="absolute inset-0 opacity-50"
         style={{
           backgroundImage:
-            "linear-gradient(var(--border-subtle) 1px, transparent 1px), linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px)",
-          backgroundSize: "32px 32px",
-          maskImage:
-            "radial-gradient(ellipse 70% 60% at 50% 50%, black 30%, transparent 100%)",
-          WebkitMaskImage:
-            "radial-gradient(ellipse 70% 60% at 50% 50%, black 30%, transparent 100%)",
+            "radial-gradient(ellipse 70% 60% at 50% 50%, transparent 30%, var(--bg-void) 100%), linear-gradient(var(--border-subtle) 1px, transparent 1px), linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px)",
+          backgroundSize: "auto, 32px 32px, 32px 32px",
         }}
       />
 
@@ -141,7 +151,6 @@ function ProjectPreview({ project }) {
             fontSize: "2rem",
             color: project.accent,
             opacity: 0.55,
-            filter: `drop-shadow(0 4px 12px ${project.color}40)`,
           }}
         />
         <IconA
@@ -149,7 +158,6 @@ function ProjectPreview({ project }) {
           style={{
             fontSize: "3.2rem",
             color: project.color,
-            filter: `drop-shadow(0 6px 18px ${project.color}55)`,
           }}
         />
         <IconB
@@ -158,10 +166,20 @@ function ProjectPreview({ project }) {
             fontSize: "2rem",
             color: project.accent,
             opacity: 0.55,
-            filter: `drop-shadow(0 4px 12px ${project.color}40)`,
           }}
         />
       </div>
+    </div>
+  );
+}
+
+function ProjectMedia({ project }) {
+  const { t } = useTranslation();
+  const Shot = SHOTS[project.shot];
+  if (!Shot) return <ProjectPreview project={project} />;
+  return (
+    <div className="uishot-card">
+      <Shot label={t(`projects.shots.${project.shot}`)} />
     </div>
   );
 }
@@ -203,17 +221,7 @@ function Projects() {
               className={`project-card group relative flex flex-col overflow-hidden no-underline ${project.span}`}
               style={{ "--project-color": project.color }}
             >
-              {project.shot ? (
-                <div className="uishot-card">
-                  {project.shot === "sim" ? (
-                    <SimWorkspace label={t("projects.shots.sim")} />
-                  ) : (
-                    <ClusterMap label={t("projects.shots.lab")} />
-                  )}
-                </div>
-              ) : (
-                <ProjectPreview project={project} />
-              )}
+              <ProjectMedia project={project} />
 
               <div className="flex flex-1 flex-col p-5 md:p-6">
                 <h3

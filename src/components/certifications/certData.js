@@ -11,7 +11,7 @@ import {
 //   lg (6 cols × 8 rows = 48 cells):
 //     [CNCF 3×2 — 2026]      [AWS 3×2 — 2025]
 //     [HCTA 2×2] [Dyna 2×2] [Partner 2×2]   ← 2023+
-//     [RedHat 3×2 — 2024]    [Spectro 3×2 — 2026]
+//     [RedHat 2×2] [Spectro 2×2] [FinOps 2×2]   ← 2024+
 //     [GitLab 6×2 — 2022]
 //   Palette has no public badge yet (Spectro Cloud's program has no
 //   verification page), so its row carries no link.
@@ -119,7 +119,7 @@ export const CERT_GROUPS = [
     color: "#ee0000",
     size: "tall",
     liveTile: "redhat",
-    spanClasses: "md:col-span-2 md:row-span-2 lg:col-span-3",
+    spanClasses: "md:col-span-2 md:row-span-2 lg:col-span-2",
     certs: [
       {
         key: "rhcsa",
@@ -141,8 +141,23 @@ export const CERT_GROUPS = [
     color: "#2bb3a3",
     size: "standard",
     liveTile: "spectro",
-    spanClasses: "md:col-span-2 md:row-span-2 lg:col-span-3",
+    spanClasses: "md:col-span-2 md:row-span-2 lg:col-span-2",
     certs: [{ key: "spectro" }],
+  },
+  {
+    groupId: "finops",
+    vendor: "FinOps Foundation",
+    vendorShort: "FinOps",
+    color: "#13c08a",
+    size: "standard",
+    liveTile: "finops",
+    spanClasses: "md:col-span-4 md:row-span-2 lg:col-span-2",
+    certs: [
+      {
+        key: "finops",
+        link: "https://verify.skilljar.com/c/3rb6tpzmz7iz",
+      },
+    ],
   },
   {
     groupId: "gitlab",

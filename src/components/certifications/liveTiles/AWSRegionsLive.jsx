@@ -105,7 +105,6 @@ function AWSRegionsLive({ color }) {
               <m.circle
                 r="1"
                 fill={color}
-                style={{ filter: `drop-shadow(0 0 2px ${color})` }}
                 initial={{ cx: 50, cy: 11, opacity: 0 }}
                 animate={{
                   cx: [50, 50, az.x, az.x],
@@ -134,7 +133,6 @@ function AWSRegionsLive({ color }) {
           style={{
             color,
             display: "flex",
-            filter: `drop-shadow(0 4px 12px ${color}66)`,
           }}
         >
           <FaAws style={{ fontSize: "1.6rem" }} />

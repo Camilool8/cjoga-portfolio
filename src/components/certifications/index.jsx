@@ -29,6 +29,7 @@ const TAGLINE_DEFAULTS = {
   redhat: "Linux & system administration",
   gitlab: "DevSecOps & CI/CD",
   spectro: "Palette · Kubernetes made repeatable",
+  finops: "Cloud cost management",
 };
 
 function CountUp({ value, duration = 1.1 }) {

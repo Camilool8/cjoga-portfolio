@@ -49,6 +49,7 @@ function buildResumeText(t) {
 
   ${t("terminal.messages.resumeCertifications")}
   --------------
+  * FinOps Certified Practitioner (FinOps Foundation)
   * Spectro Cloud Certified – Palette Associate
   * Certified Kubernetes Application Developer (CKAD)  // kubestronaut path: 2 of 5
   * Kubernetes and Cloud Native Associate (KCNA)
@@ -58,7 +59,7 @@ function buildResumeText(t) {
   * Dynatrace Associate
   * Accredited Partner Technical Engineer (Technology Partners)
   * GitLab Certified (4x)
-  * Certified Kubernetes Administrator (CKA)  // in progress, target Nov 30, 2026
+  * Certified Kubernetes Administrator (CKA)  // in progress
 
   ${t("terminal.messages.resumeEducation")}
   ---------
