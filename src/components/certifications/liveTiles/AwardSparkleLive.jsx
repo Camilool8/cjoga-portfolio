@@ -83,7 +83,6 @@ function AwardSparkleLive({ color }) {
           style={{
             color: accent,
             display: "flex",
-            filter: `drop-shadow(0 6px 18px ${accent}55)`,
           }}
         >
           <FaAward style={{ fontSize: "1.5rem" }} />

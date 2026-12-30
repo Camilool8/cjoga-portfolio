@@ -7,7 +7,7 @@ slug: /me/now
 keywords: [now, current, learning, building]
 date: "2026-05-12"
 last_update:
-  date: "2026-10-30"
+  date: "2026-12-30"
   author: José Camilo Joga Guerrero
 # Goes stale fast ("this month"): the dateline says so once the latest
 # date is more than 45 days old.
@@ -24,25 +24,26 @@ This is a [/now page](https://nownownow.com/about) — a snapshot of where my ho
 
 Between [Globant](/engineering/work/globant) and [Arctiq](/engineering/work/arctiq), a few threads carry most of the week:
 
-- **Databricks as code.** Multiple workspaces deployed through Bicep, a Unity Catalog metastore per region with its permissions and compute settings, and dedicated general-purpose clusters per environment in each workspace. Azure DevOps pipelines deploy the jobs and install their dependencies, with notebooks pulled from Git. The PoC in flight moves job parameters into [Declarative Automation Bundles](https://docs.databricks.com/aws/en/dev-tools/bundles/) (formerly Databricks Asset Bundles), so the latest configuration deploys with the job.
-- **Two PoCs lined up behind it.** Re-architecting the Bicep deployments around environments instead of resource types, so a greenfield environment is one deployment; and an SRE agent plugin built on Anthropic's open standards, [Agent Skills](https://agentskills.io/) and [MCP](https://modelcontextprotocol.io/), to ship to other teams across the organization.
-- **SOC 2 and multi-region EKS.** The Arctiq client is expanding into new regions, so the platform is going from a single AWS region to multi-region EKS while SOC 2 readiness lands with it. Readiness is tracked in [Secureframe](https://secureframe.com/), which turns the audit into goals with owners and dates.
-- **Just wrapped.** A Nutanix Kubernetes Platform (NKP) Ultimate deployment for a customer moving off OpenShift: architecture, deployment, and the documentation their team needed to own it.
+- **One deployment per environment.** In design since October: the Azure platform's Bicep moves from Azure DevOps to GitHub, and the unit of deployment changes from one resource to a whole environment, so onboarding a new environment or subscription is one greenfield deployment. Most of the design is agreed with the DevOps team and leadership, and landing zone configuration has started.
+- **The self-service console.** Developers across the lower environments use it for databases, Kubernetes operations, container logs, and monitoring. The production rollout is planned for 2027.
+- **SOC 2, cost, and monitoring on EKS.** Compliance work continues on the Arctiq side, with [Secureframe](https://secureframe.com/) auditing the infrastructure against the controls. Next to it: compute cost, monitoring, and the wider SRE and DevSecOps backlog.
+- **Just wrapped: Cilium.** Every AKS cluster now runs on it. I owned three environments, one of them production. Service mesh, ingress, metrics, and dashboards moved to Azure-managed Istio, ingress gateway, Prometheus, and Grafana.
+- **Just wrapped: Nutanix.** A development NKP cluster on AHV for a client leaving OpenShift, handed off with automation, documentation, and workshops.
 - **Mentoring.** Keeping an eye on the health of my peers' projects at Arctiq, and pointing them the right way when they hit cloud, Kubernetes or security questions.
 
-Outside the day job, [KodePull](/engineering/work/kodepull) recently delivered mobile app work and a run of web design and deployment projects, on top of the steady base of maintenance, domain renewals and hosting. The cluster this site runs on is now KodePull's [on-prem cluster](/engineering/lab/overview): the home for clients who keep their data on local hardware, and the relay and backup site for the production clusters in the cloud and in datacenters.
+Outside the day job, [KodePull](/engineering/work/kodepull) is busy with mobile work and with domain and hosting maintenance. The cluster this site runs on is now KodePull's [on-prem cluster](/engineering/lab/overview): the home for clients who keep their data on local hardware, and the relay and backup site for the production clusters in the cloud and in datacenters.
 
 <TechStackGrid
   caption="This month"
   compact
-  items={['Databricks', 'Bicep', 'Azure DevOps', 'EKS', 'Nutanix', 'Palette', 'Claude', 'K3s']}
+  items={['Bicep', 'GitHub', 'AKS', 'Cilium', 'Istio', 'EKS', 'Nutanix', 'K3s']}
 />
 
 ## Learning
 
-**CKA by November 30, 2026.** Step 3 on the [Kubestronaut](https://www.cncf.io/training/kubestronaut/) path, after KCNA and CKAD (passed in August at 98%; the prep is in the [CKAD guide](/learn/ckad)). The administrator lens this time: cluster lifecycle, scheduling, storage, networking, troubleshooting. After it: KCSA and CKS.
+**Passed: FinOps Certified Practitioner.** Earned in November from the [FinOps Foundation](https://www.finops.org/). It puts a framework around the cost work I already do on EKS.
 
-**Passed: Spectro Cloud Certified – Palette Associate.** [Palette](/engineering/work/arctiq#spectro-cloud-palette) is an Arctiq partner platform, and the closest thing I've used to Kubernetes made easy. I also took the NKP courses on Nutanix University for the OpenShift migration; no NKP certification yet.
+**CKA is next.** Step 3 on the [Kubestronaut](https://www.cncf.io/training/kubestronaut/) path, after KCNA and CKAD (passed in August at 98%; the prep is in the [CKAD guide](/learn/ckad)). The administrator lens this time: cluster lifecycle, scheduling, storage, networking, troubleshooting. After it: KCSA and CKS.
 
 **An MBA.** In October 2026 I started the Master in Business Administration (Tech MBA) at [Universidad Internacional de La Rioja (UNIR)](https://www.unir.net/), finishing October 2027.
 
@@ -56,6 +57,8 @@ Outside the day job, [KodePull](/engineering/work/kodepull) recently delivered m
 
 ## Building
 
-**[kubestronaut-sim](https://github.com/Camilool8/kubestronaut-sim), CKA edition.** The open-source exam simulator — one command boots a real Kubernetes cluster, draws an exam from a pool of original questions, and grades on behavior. It was my final gate before CKAD, and I'm upgrading its CKA bank now as my own prep. No write-up on it until I've passed CKA. The [project page](/learn/kubestronaut-sim) has the story so far.
+**Shipped: [kubestronaut-learn](/learn/kubestronaut-learn).** A free Kubernetes course in 148 short lessons, built to sit beside the simulator. Each step is one animated diagram and a few sentences, and every claim links to its source.
+
+**Still moving: [kubestronaut-sim](/learn/kubestronaut-sim).** The CKA bank is live on a five-node cluster, and December went into cleaner attempts and new tasks.
 
 **The Red Hat labs move to RHEL 10.** The [RHCE lab](https://github.com/Camilool8/RHCE-LAB) and the [RHCSA lab](https://github.com/Camilool8/RHCSA-LAB) get rebuilt on RHEL 10 in Q1 2027, alongside the renewals.

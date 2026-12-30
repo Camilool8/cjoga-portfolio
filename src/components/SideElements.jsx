@@ -18,6 +18,9 @@ function SideElements() {
     transition: "all 0.25s",
     textDecoration: "none",
     fontSize: "1.1rem",
+    // A 30px target around an 18px icon, without moving the rail.
+    padding: "6px",
+    margin: "-6px",
   };
 
   const lineStyle = {

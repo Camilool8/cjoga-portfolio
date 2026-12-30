@@ -50,6 +50,9 @@ import {
   SiGo,
   SiHelm,
   SiTypescript,
+  SiAstro,
+  SiVitest,
+  SiIstio,
 } from 'react-icons/si';
 import {
   VscAzure,
@@ -199,6 +202,7 @@ const TECH = {
   Loki: { Icon: SiGrafana, color: '#F46800' },
   OpenTelemetry: { Icon: SiOpentelemetry, color: '#F5A800' },
   Prometheus: { Icon: SiPrometheus, color: '#E6522C' },
+  Istio: { Icon: SiIstio, color: '#466BB0' },
 
   // Data
   Databricks: { Icon: SiDatabricks, color: '#FF3621' },
@@ -210,6 +214,9 @@ const TECH = {
   TypeScript: { Icon: SiTypescript, color: '#3178C6' },
   'Vue.js': { Icon: SiVuedotjs, color: '#4FC08D' },
   React: { Icon: SiReact, color: '#61DAFB' },
+  Astro: { Icon: SiAstro, color: '#BC52EE' },
+  Vitest: { Icon: SiVitest, color: '#6E9F18' },
+  Playwright: { textOnly: true },
   'Next.js': { Icon: SiNextdotjs, color: null },
   Python: { Icon: SiPython, color: '#3776AB' },
   'Three.js': { Icon: SiThreedotjs, color: null },

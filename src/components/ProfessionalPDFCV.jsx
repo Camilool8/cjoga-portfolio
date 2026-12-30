@@ -161,8 +161,9 @@ const CV_NAME = "José Camilo Joga Guerrero";
 const CV_LINES = 6;
 
 // Earned certifications, most recent first: the order of the handbook's
-// credentials page. CKA (in progress) prints after them with its target.
+// credentials page. CKA (in progress) prints after them.
 const CV_CERTS = [
+  "finops",
   "spectro",
   "ckad",
   "kcna",
@@ -419,6 +420,20 @@ const ProfessionalPDFCV = () => {
               )}
             </Text>
           </View>
+
+          <View style={styles.project}>
+            <Text style={styles.projectTitle}>
+              {t("projects.kubestronautLearn.title")}
+            </Text>
+            <Text style={styles.projectDescription}>
+              {t("projects.kubestronautLearn.description")}
+            </Text>
+            <Text style={styles.projectTech}>
+              {t("projects.kubestronautLearn.tech", { returnObjects: true }).join(
+                ", ",
+              )}
+            </Text>
+          </View>
         </View>
 
         <View style={styles.section}>
@@ -442,8 +457,7 @@ const ProfessionalPDFCV = () => {
                 {t("certifications.cka.name")}
               </Text>
               <Text style={styles.certIssuer}>
-                {t("certifications.cka.issuer")} ({t("certifications.inProgress")}) ·{" "}
-                {t("certifications.cka.date")}
+                {t("certifications.cka.issuer")} ({t("certifications.inProgress")})
               </Text>
             </View>
           </View>

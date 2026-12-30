@@ -576,6 +576,7 @@ export default async function createConfigAsync() {
               // The doc's own title, as everywhere else; what it is (an exam
               // simulator) is said on the Learn hub and in the guide.
               { to: "/learn/kubestronaut-sim", label: "kubestronaut-sim" },
+              { to: "/learn/kubestronaut-learn", label: "kubestronaut-learn" },
             ],
           },
           {

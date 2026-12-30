@@ -41,9 +41,9 @@ Replace the whole `"experience": { ... }` object with:
   "heading": "Where I've worked.",
   "active": "Active",
   "past": "Past",
-  "inspyr": {
+  "globant": {
     "title": "DevOps Engineer",
-    "company": "INSPYR Global Solutions",
+    "company": "Globant",
     "period": "March 2025 - Present",
     "responsibilities": [
       "Operate a multi-region Azure platform of 300+ services on AKS, with releases driven by Azure DevOps pipelines and PowerShell",
@@ -179,9 +179,9 @@ Replace the whole `"experience": { ... }` object with:
   "heading": "Dónde he trabajado.",
   "active": "Activo",
   "past": "Pasado",
-  "inspyr": {
+  "globant": {
     "title": "Ingeniero DevOps",
-    "company": "INSPYR Global Solutions",
+    "company": "Globant",
     "period": "Marzo 2025 - Presente",
     "responsibilities": [
       "Operar una plataforma Azure multi-región de más de 300 servicios sobre AKS, con despliegues gestionados por pipelines de Azure DevOps y PowerShell",
@@ -316,7 +316,7 @@ Replace the `COMPANY_META` constant:
 
 ```jsx
 const COMPANY_META = {
-  inspyr: { initial: "I", color: "#2563eb" },
+  globant: { initial: "I", color: "#2563eb" },
   kodepull: { initial: "K", color: "#7c3aed" },
   flBetances: { initial: "F", color: "#d97706" },
   arctiq: { initial: "A", color: "#10b981" },
@@ -328,7 +328,7 @@ const COMPANY_META = {
 Replace the `companyKeys` line inside the `Experience` function:
 
 ```jsx
-  const companyKeys = ["inspyr", "kodepull", "flBetances", "arctiq"];
+  const companyKeys = ["globant", "kodepull", "flBetances", "arctiq"];
 ```
 
 - [ ] **Step 3: Lint**
@@ -348,11 +348,11 @@ git commit -m "feat(portfolio): add KODEPULL role to experience timeline"
 ## Task 4: ProfessionalPDFCV.jsx — add KODEPULL job block
 
 **Files:**
-- Modify: `src/components/ProfessionalPDFCV.jsx` (insert between the `inspyr` job block and the `flBetances` job block — after the closing `</View>` of the inspyr `jobEntry`, around line 254)
+- Modify: `src/components/ProfessionalPDFCV.jsx` (insert between the `globant` job block and the `flBetances` job block — after the closing `</View>` of the globant `jobEntry`, around line 254)
 
 - [ ] **Step 1: Insert the `kodepull` job block**
 
-In the `PROFESSIONAL EXPERIENCE` section, the job blocks currently appear in the order `inspyr`, `flBetances`, `arctiq`. Insert a new `kodepull` block immediately **after** the `inspyr` `<View style={styles.jobEntry}>...</View>` and **before** the `flBetances` block, so the final order is `inspyr`, `kodepull`, `flBetances`, `arctiq`:
+In the `PROFESSIONAL EXPERIENCE` section, the job blocks currently appear in the order `globant`, `flBetances`, `arctiq`. Insert a new `kodepull` block immediately **after** the `globant` `<View style={styles.jobEntry}>...</View>` and **before** the `flBetances` block, so the final order is `globant`, `kodepull`, `flBetances`, `arctiq`:
 
 ```jsx
           <View style={styles.jobEntry}>
@@ -567,11 +567,11 @@ console.log('experience keys match:', expEn === expEs, expEn);
 console.log('projects keys match:', projEn === projEs, projEn);
 "
 ```
-Expected: both lines print `true`; experience keys include `inspyr,kodepull,flBetances,arctiq` (plus `active,company`-style labels), projects keys include all six project slugs.
+Expected: both lines print `true`; experience keys include `globant,kodepull,flBetances,arctiq` (plus `active,company`-style labels), projects keys include all six project slugs.
 
 - [ ] **Step 5: Manual visual check (optional, if a dev server is available)**
 
-Run `npm run dev`, open the site, and confirm: the Experience section shows 4 cards in order INSPYR → KODEPULL → FL Betances → Arctiq with the violet KODEPULL node; the Projects section shows the 6 refreshed cards; the CV-PDF download renders 4 job blocks and the 3 refreshed Key Projects (EKS Platform Migration, Multi-Cloud IaC, Observability from Zero). Repeat with the language toggle set to Spanish.
+Run `npm run dev`, open the site, and confirm: the Experience section shows 4 cards in order Globant → KODEPULL → FL Betances → Arctiq with the violet KODEPULL node; the Projects section shows the 6 refreshed cards; the CV-PDF download renders 4 job blocks and the 3 refreshed Key Projects (EKS Platform Migration, Multi-Cloud IaC, Observability from Zero). Repeat with the language toggle set to Spanish.
 
 ---
 

@@ -8,6 +8,7 @@ import RedHatRadarLive from "./RedHatRadarLive";
 import GitLabPipelineLive from "./GitLabPipelineLive";
 import KubestronautRingLive from "./KubestronautRingLive";
 import SpectroProfileLive from "./SpectroProfileLive";
+import FinOpsSpendLive from "./FinOpsSpendLive";
 
 // Mounts the heavy live-tile SVG only when the frame is on screen.
 // Every live tile (AWS, KCNA, Terraform, GitLab, etc.) ran multiple
@@ -23,9 +24,11 @@ function LiveTileFrame({ brandColor, liveTile, progress, rawColor }) {
   return (
     <div
       ref={ref}
+      // Illustration: the vendor, the certs and the path are in the text below.
+      aria-hidden="true"
       // A dark "screen" in both themes: the tiles mimic vendor consoles,
       // and their glows read as smudges on a light card.
-      className="chapter-dark relative w-full mb-4 rounded-xl overflow-hidden"
+      className="live-tile chapter-dark relative w-full mb-4 rounded-xl overflow-hidden"
       style={{
         height: "140px",
         // color-mix rather than hex+alpha: groups without a brand colour
@@ -57,6 +60,9 @@ function LiveTileFrame({ brandColor, liveTile, progress, rawColor }) {
       )}
       {inView && liveTile === "spectro" && (
         <SpectroProfileLive color={brandColor} />
+      )}
+      {inView && liveTile === "finops" && (
+        <FinOpsSpendLive color={brandColor} />
       )}
     </div>
   );

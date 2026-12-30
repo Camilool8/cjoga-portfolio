@@ -36,7 +36,7 @@ All copy is bilingual: every change lands in both
 - `src/components/Projects.jsx` — refresh per-card icons/colors to
   match new tech (exact `react-icons` imports decided in implementation)
 - `src/components/ProfessionalPDFCV.jsx` — add a 4th job block for
-  `kodepull`, ordered `inspyr → kodepull → flBetances → arctiq`
+  `kodepull`, ordered `globant → kodepull → flBetances → arctiq`
 - `blog-site/docs/engineering/work/kodepull.mdx` — trim to role,
   daily operations, and company background
 
@@ -47,19 +47,19 @@ No `npm run brand:og` re-run: no doc is added or renamed (the
 
 ## 1. Experience — 4 roles, reverse-chronological by start date
 
-Order: **INSPYR (Mar 2025) → KODEPULL (2025) → FL Betances (Jun 2024) →
+Order: **Globant (Mar 2025) → KODEPULL (2025) → FL Betances (Jun 2024) →
 Arctiq (Jul 2022)**.
 
 `Experience.jsx`:
-- `companyKeys = ["inspyr", "kodepull", "flBetances", "arctiq"]`
+- `companyKeys = ["globant", "kodepull", "flBetances", "arctiq"]`
 - `COMPANY_META.kodepull = { initial: "K", color: "#7c3aed" }`
 
 `ProfessionalPDFCV.jsx`: add a `kodepull` job block in the same order.
 
-### INSPYR Global Solutions
+### Globant
 
 - **title** `DevOps Engineer` / `Ingeniero DevOps`
-- **company** `INSPYR Global Solutions` (both)
+- **company** `Globant` (both)
 - **period** `March 2025 - Present` / `Marzo 2025 - Presente`
 
 **responsibilities (EN):**

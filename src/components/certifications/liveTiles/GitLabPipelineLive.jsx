@@ -47,7 +47,6 @@ function GitLabPipelineLive({ color }) {
               ease: "easeInOut",
               times: [0, 0.33, 0.66, 1],
             }}
-            style={{ filter: `drop-shadow(0 0 6px ${color})` }}
           />
         )}
 
@@ -145,7 +144,6 @@ function GitLabPipelineLive({ color }) {
           style={{
             color,
             display: "flex",
-            filter: `drop-shadow(0 4px 12px ${color}66)`,
           }}
         >
           <SiGitlab style={{ fontSize: "1.5rem" }} />

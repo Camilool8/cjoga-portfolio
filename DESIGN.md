@@ -328,7 +328,7 @@ A 40%-wide 1px accent-gradient hairline that scales from 0 to 1 to 0 and peaks a
 Handbook and contact lists: rows of at least 64px between 1px Hairline rules, title at 1rem / 600 with a 0.8125rem tertiary path below and an arrow icon that nudges 2px up-right and turns accent on hover.
 
 ### UI Shots
-Real product views (cluster map, simulator workspace) redrawn as vector UI in the site's palette, sized in em off their container so they scale like an image and stay sharp. Each gets a figure caption at 0.8125rem tertiary.
+Real product views (cluster map, simulator workspace, course lesson) redrawn as vector UI in the site's palette, sized in em off their container so they scale like an image and stay sharp. The course lesson's picture is the one bitmap: the course's own scene, recoloured to these tokens. Each gets a figure caption at 0.8125rem tertiary.
 
 ### Motion
 One easing for the whole system: expo-out, `cubic-bezier(0.16, 1, 0.3, 1)`. Scroll reveals rise 40px and fade in over 0.8s, staggered 60ms. The hero name arrives word by word (0.6s, 8px blur, 14px drop), without the blur on touch and narrow screens. Hovers run 0.2–0.4s. Under `prefers-reduced-motion`, every animation lands on its end state at once and reveals render visible.
